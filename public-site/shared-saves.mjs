@@ -158,10 +158,15 @@ export async function installSaveRouting(mode) {
 
   const overlayRoot = await getDirectory.call(origin, route.overlayRoot, {create:true});
   const mods = await getDirectory.call(overlayRoot, 'Mods', {create:true});
-  for (const source of [
+  const modSources = [
     await getDirectory.call(gameRoot, 'Mods'),
     await getDirectory.call(celeste, 'Mods')
-  ]) await mergeMissingFiles(source, mods);
+  ];
+  if (route.id === 'spring-collab-extra-variants') {
+    try { modSources.push(await getDirectory.call(origin, 'public-celeste-spring-collab-mods-v1')); }
+    catch (error) { if (error.name !== 'NotFoundError') throw error; }
+  }
+  for (const source of modSources) await mergeMissingFiles(source, mods);
 
   const shared = await getDirectory.call(origin, SHARED_NAMESPACE, {create:true});
   const saves = await getDirectory.call(shared, 'Saves', {create:true});

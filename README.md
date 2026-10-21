@@ -12,4 +12,4 @@ Saves remain on the current device/browser profile; they are not uploaded or syn
 
 ## Publishing
 
-GitHub Actions deploys only `public-site/` to Pages. Game data and mod archives are not copied from the existing game repositories except for the small MIT-licensed Extended Variant Mode ZIP in `public-site/shared-mods/`. The other game packages are fetched from the already-published a-faus game assets.
+GitHub Actions deploys only `public-site/` to Pages. The launcher bundles and browser-runtime support files are included, but the large compressed game packages are fetched from the already-published a-faus asset hosts. Mauve and its declared helpers are fetched from their existing official download hosts. The small Extended Variant Mode 0.51.0 ZIP is included under its MIT license. No Celeste save files are included in the repository; saves remain in each player's browser storage.

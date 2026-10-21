@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+*.tmp
+public-site/*/assets/assets/
+public-site/*/_framework/_framework/
+public-site/*/fonts/fonts/
